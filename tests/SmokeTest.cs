@@ -45,7 +45,7 @@ internal static class SmokeTest
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            var sample = new Settings { Account = "demo", Password = "dummy_password", Carrier = 1 };
+            var sample = new Settings { Account = "用户", Password = "dummy_password", Carrier = 1 };
             bool startsWithWindows = false;
             int saves = 0;
             int logOpens = 0;
@@ -56,7 +56,7 @@ internal static class SmokeTest
                 if (appIcon == null)
                     throw new Exception("The executable icon could not be extracted.");
                 form.Icon = appIcon;
-                form.SetStatus("校园网在线 · 守护中", "IP 172.29.223.123 · 在线 28 分钟 · 余额 ¥12.50", StatusTone.Online);
+                form.SetStatus("校园网在线 · 守护中", "IP 172.29.223.123 · 在线 28 分钟", StatusTone.Online);
                 form.Show();
                 Application.DoEvents();
                 var password = FindControl<TextBox>(form, "校园网密码");
@@ -80,6 +80,14 @@ internal static class SmokeTest
                 startupButton.PerformClick();
                 if (startsWithWindows || startupState.Text != "已关闭" || saves != 0)
                     throw new Exception("The startup control must toggle independently of account settings.");
+                var account = FindControl<TextBox>(form, "校园网账号");
+                if (account != null)
+                {
+                    account.SelectionLength = 0;
+                    account.SelectionStart = account.TextLength;
+                }
+                form.ActiveControl = null;
+                Application.DoEvents();
                 using (var image = new Bitmap(form.Width, form.Height))
                 {
                     form.DrawToBitmap(image, new Rectangle(0, 0, image.Width, image.Height));
@@ -230,8 +238,7 @@ internal static class SmokeTest
         monitor.Reset();
         Expect(monitor, config, SessionState.Online);
         if (monitor.LastSession == null || monitor.LastSession.ClientIp != "172.29.223.123"
-            || monitor.LastSession.SessionSeconds != 1718 || !monitor.LastSession.HasBalance
-            || monitor.LastSession.BalanceYuan != 12.50m)
+            || monitor.LastSession.SessionSeconds != 1718)
             throw new Exception("Online session metadata was not parsed correctly.");
 
         // Curfew / time-window rejection must defer instead of permanently locking settings.

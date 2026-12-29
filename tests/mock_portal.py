@@ -94,7 +94,7 @@ def run():
             if result == "malformed":
                 answer = b"invalid"
             elif result == "session_meta":
-                answer = 'campusStatus({"result":1,"ss5":"172.29.223.123","actt":1718,"fsele":1,"fee":125000});'.encode("gbk")
+                answer = 'campusStatus({"result":1,"ss5":"172.29.223.123","actt":1718});'.encode("gbk")
             elif result == "curfew":
                 answer = 'campusStatus({"result":0,"msg":1,"msga":"当前时间禁止上网"});'.encode("gbk")
             elif result == "busy":

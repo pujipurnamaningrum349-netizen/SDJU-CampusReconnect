@@ -623,11 +623,6 @@ namespace CampusReconnect
                     if (builder.Length > 0) builder.Append(" · ");
                     builder.Append("在线 ").Append(FormatDuration(session.SessionSeconds));
                 }
-                if (session.HasBalance)
-                {
-                    if (builder.Length > 0) builder.Append(" · ");
-                    builder.Append("余额 ¥").Append(session.BalanceYuan.ToString("0.00", CultureInfo.InvariantCulture));
-                }
             }
             if (monitor.ReconnectCount > 0)
             {

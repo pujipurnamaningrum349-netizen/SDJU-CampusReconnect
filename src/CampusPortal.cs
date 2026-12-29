@@ -72,8 +72,6 @@ namespace CampusReconnect
         internal long SessionSeconds { get; set; } = -1;
         internal long TotalFlowKB { get; set; } = -1;
         internal long TotalMinutes { get; set; } = -1;
-        internal bool HasBalance { get; set; }
-        internal decimal BalanceYuan { get; set; }
     }
 
     internal sealed class StatusCheckResult
@@ -284,13 +282,6 @@ namespace CampusReconnect
                 TotalFlowKB = ReadNonNegativeLong(response, "flow"),
                 TotalMinutes = ReadNonNegativeLong(response, "time")
             };
-            long fsele = ReadNonNegativeLong(response, "fsele");
-            long fee = ReadNonNegativeLong(response, "fee");
-            if (fsele == 1 && fee >= 0)
-            {
-                info.HasBalance = true;
-                info.BalanceYuan = (fee - (fee % 100)) / 10000m;
-            }
             return info;
         }
 

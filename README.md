@@ -17,10 +17,10 @@
 
 **覆盖升级**：下载新版安装包后直接运行安装即可，程序会自动关闭旧版本并覆盖程序文件，`%LocalAppData%\CampusReconnect\` 中已保存的加密账号与联网日志会自动保留。
 
-通用下载名 `SDJU-CampusReconnect-Setup.exe` 与带版本号的 `SDJU-CampusReconnect-Setup-1.0.0.exe` 内容完全相同，任选其一下载即可。如需核对完整性，可在 PowerShell 中运行：
+通用下载名 `SDJU-CampusReconnect-Setup.exe` 与带版本号的 `SDJU-CampusReconnect-Setup-1.0.1.exe` 内容完全相同，任选其一下载即可。如需核对完整性，可在 PowerShell 中运行：
 
 ```powershell
-Get-FileHash .\SDJU-CampusReconnect-Setup-1.0.0.exe -Algorithm SHA256
+Get-FileHash .\SDJU-CampusReconnect-Setup-1.0.1.exe -Algorithm SHA256
 ```
 
 ## 主要功能
@@ -28,7 +28,7 @@ Get-FileHash .\SDJU-CampusReconnect-Setup-1.0.0.exe -Algorithm SHA256
 - **上海电机学院有线网精准识别**：自动匹配物理以太网网卡及本校网关 `172.29.255.254`；离开本校有线网或断开网线时自动进入待机，不会向其他网络发送凭据。
 - **快速掉线复查与自动重连**：在线时每 500ms 轻量探测认证状态，发现异常先复查确认再重连，避免单次网络抖动误触发。
 - **智能拒绝原因分类**：区分**临时拒绝**（如宵禁/限制时段、系统繁忙、IP 已在线、Radius 超时等，自动按 30s → 60s → 120s → 300s → 600s 退避重试）与**账号/凭据错误**（如密码错误、欠费、账号冻结等，暂停自动重试并弹窗提醒，防止频繁试错）。
-- **状态托盘与会话详情**：托盘图标实时带绿/黄/红/灰状态角标，设置窗口展示当前 IP、在线时长、账户余额（若服务端返回）与本次重连次数。
+- **状态托盘与会话详情**：托盘图标实时带绿/黄/红/灰状态角标，设置窗口展示当前 IP、在线时长与本次重连次数。
 - **开机自启与路径校验**：可在设置页一键开关当前用户开机自启（`--background` 静默启动到托盘）；若程序移动导致启动路径过期，会主动提示并支持一键更新。
 - **持久化联网日志**：最多保留 500 条状态变化记录（`%LocalAppData%\CampusReconnect\network.log`），支持刷新、复制全部、打开目录与清空。
 - **极简轻量**：单文件原生程序约 96 KB，无广告、无遥测、无后台浏览器内核。
@@ -83,7 +83,7 @@ Get-FileHash .\SDJU-CampusReconnect-Setup-1.0.0.exe -Algorithm SHA256
 ```
 
 产物将输出至 `dist/` 目录：
-- `dist\SDJU-CampusReconnect-Setup-1.0.0.exe`
+- `dist\SDJU-CampusReconnect-Setup-1.0.1.exe`
 - `dist\SDJU-CampusReconnect-Setup.exe`
 - `dist\SHA256SUMS.txt`
 
