@@ -1,0 +1,25 @@
+# 本地构建与安装包输出
+dist/
+*.exe
+*.dll
+*.bak
+*.tmp
+*.log
+
+# 本地历史目录与抓包调试文件（不纳入仓库）
+outputs/
+work/
+
+# 个人配置与敏感信息
+settings.bin
+.env*
+*.db
+*.sqlite*
+
+# 系统与编辑器缓存
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/

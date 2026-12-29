@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"
+     viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">校园网自动重连</title>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2878EB"/>
+      <stop offset="1" stop-color="#122F89"/>
+    </linearGradient>
+  </defs>
+  <rect x="5" y="5" width="118" height="118" rx="27" fill="url(#blue)"/>
+  <path d="M30 51 C36 35 49 27 64 27 C76 27 87 33 95 43
+           M95 30 V44 H81
+           M98 77 C92 93 79 101 64 101 C52 101 41 95 33 85
+           M33 98 V84 H47"
+        fill="none" stroke="#A0F6ED" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M42 49 H86 Q90 49 90 53 V68 Q90 72 86 72 H77
+           V79 Q77 81 75 81 H53 Q51 81 51 79 V72 H42 Q38 72 38 68
+           V53 Q38 49 42 49 Z
+           M49 49 V58 H55 V49 Z M61 49 V58 H67 V49 Z M73 49 V58 H79 V49 Z"
+        fill="#FFFFFF" fill-rule="evenodd"/>
+</svg>
